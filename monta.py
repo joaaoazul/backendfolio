@@ -7,7 +7,8 @@ Image.open("fontes/img/joao.png").convert("RGB").save("site/img/joao.jpg",qualit
 Image.open("fontes/img/quota.png").save("site/img/quota.webp",quality=88)
 for n in("t-hoje","t-cal","t-ferias","a-painel","a-hoje","a-corrida"):shutil.copy(f"fontes/img/{n}.webp","site/img/")
 shutil.copy("fontes/site.js","site/");shutil.copy("fontes/ls.woff2","site/league-spartan.woff2");shutil.copy("fontes/Joao-Azul-CV.pdf","site/")
-open("site/favicon.svg","w").write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" fill="#3940e4"/><path d="M8 25 16 7l8 18M11 19h10" fill="none" stroke="#fff" stroke-width="4"/></svg>')
+shutil.copy("fontes/favicon.svg","site/");shutil.copy("fontes/img/icone-telemovel.png","site/apple-touch-icon.png")
+Image.open("fontes/img/icone-48.png").save("site/favicon.ico",sizes=[(16,16),(32,32),(48,48)])
 D="https://joaoazul.dev"
 for ent,sai,outra,url in(("fonte.html","index.html","/en","/"),("fonte-en.html","en.html","/","/en")):
     s=open("fontes/"+ent,encoding="utf-8").read().replace("@outra@",outra).replace("@fonte@","/league-spartan.woff2").replace("@foto@","/img/joao.webp").replace("@quota@","/img/quota.webp").replace('href="Joao-Azul-CV.pdf"','href="/Joao-Azul-CV.pdf"')
@@ -16,7 +17,7 @@ for ent,sai,outra,url in(("fonte.html","index.html","/en","/"),("fonte-en.html",
         w,h=Image.open("site"+m[1]).size;return m[0].split("src=")[0]+f'src="{m[1]}" width="{w}" height="{h}"'+('' if "joao" in m[1] else ' loading="lazy"')
     s=re.sub(r'<img (?:id="\w+" )?src="([^"]+)"',medida,s)
     t=re.search("<title>(.*?)</title>",s)[1];d=re.search('name="description" content="(.*?)"',s)[1]
-    s=s.replace("<style>",f'<link rel="icon" href="/favicon.svg"><link rel="canonical" href="{D}{url}"><link rel="alternate" hreflang="pt" href="{D}/"><link rel="alternate" hreflang="en" href="{D}/en"><meta property="og:title" content="{t}"><meta property="og:description" content="{d}"><meta property="og:image" content="{D}/img/joao.jpg"><meta property="og:url" content="{D}{url}">\n<style>',1).replace("img{display:block;max-width:100%}","img{display:block;max-width:100%;height:auto}")
+    s=s.replace("<style>",f'<link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="canonical" href="{D}{url}"><link rel="alternate" hreflang="pt" href="{D}/"><link rel="alternate" hreflang="en" href="{D}/en"><meta property="og:title" content="{t}"><meta property="og:description" content="{d}"><meta property="og:image" content="{D}/img/joao.jpg"><meta property="og:url" content="{D}{url}">\n<style>',1).replace("img{display:block;max-width:100%}","img{display:block;max-width:100%;height:auto}")
     assert not re.search(r"@[a-z-]+@",s)
     open("site/"+sai,"w",encoding="utf-8").write(s)
 json.dump({"framework":None,"buildCommand":"","installCommand":"","outputDirectory":"site","cleanUrls":True,"redirects":[{"source":"/static/assets/cv/:f*","destination":"/Joao-Azul-CV.pdf","permanent":False}],"headers":[{"source":"/(.*)","headers":[{"key":"X-Content-Type-Options","value":"nosniff"},{"key":"X-Frame-Options","value":"DENY"},{"key":"Referrer-Policy","value":"strict-origin-when-cross-origin"},{"key":"Content-Security-Policy","value":"default-src 'none'; img-src 'self'; font-src 'self'; script-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"}]}]},open("vercel.json","w"),indent=2)
