@@ -52,6 +52,29 @@ addEventListener("scroll", pedir, { passive: true }); addEventListener("resize",
   f.append(g);
 }
 
+// Hybrid Brothers: oito semanas inventadas. As respostas sao calculadas a partir delas.
+{
+  const run = [22, 28, 31, 18, 34, 38, 41, 27], ride = [40, 0, 55, 62, 0, 48, 70, 35], max = 115;
+  const soma = (v, a, b) => v.slice(a, b).reduce((x, y) => x + y, 0), tot = run.map((r, i) => r + ride[i]), top = tot.indexOf(Math.max(...tot));
+  const antes = soma(run, 0, 4), agora = soma(run, 4, 8), pct = Math.round((agora / antes - 1) * 100);
+  const Q = pt ? [
+    ["Quanto corri nas últimas quatro semanas?", `Correste ${agora} km, numa média de ${agora / 4} km por semana.`, i => i > 3],
+    ["Qual foi a semana mais forte?", `A semana ${top + 1}: ${run[top]} km a correr e ${ride[top]} km de bicicleta.`, i => i === top],
+    ["Estou a correr mais do que antes?", `Sim. Mais ${pct}% do que nas quatro semanas anteriores.`, () => true]] : [
+    ["How much did I run in the last four weeks?", `You ran ${agora} km, an average of ${agora / 4} km a week.`, i => i > 3],
+    ["Which was my biggest week?", `Week ${top + 1}: ${run[top]} km running and ${ride[top]} km on the bike.`, i => i === top],
+    ["Am I running more than before?", `Yes. ${pct}% more than in the four weeks before.`, () => true]];
+  const cx = el("div", "jogo treino"), leg = el("p", "legenda"), g = el("div", "barras"), per = el("div", "perg"), diz = el("p", "diz"); diz.setAttribute("role", "status");
+  leg.style.marginTop = "6px"; leg.append(el("span", "", pt ? "Corrida" : "Running"), el("span", "", pt ? "Bicicleta" : "Cycling"));
+  g.setAttribute("role", "img"); g.setAttribute("aria-label", pt ? "Quilómetros por semana, a correr e de bicicleta, em oito semanas de exemplo" : "Kilometres per week, running and cycling, over eight sample weeks");
+  const col = run.map((r, i) => { const d = el("div"), b = el("i", "bic"), c = el("i", "cor"); d.append(b, c, el("span", "", i + 1)); g.append(d); return [d, b, c]; });
+  const alturas = on => col.forEach(([, b, c], i) => { b.style.height = (on ? ride[i] / max * 190 : 0) + "px"; c.style.height = (on ? run[i] / max * 190 : 0) + "px"; });
+  Q.forEach(([q, r, f]) => { const b = el("button", "", q); b.type = "button"; b.onclick = () => { diz.textContent = r; [...per.children].forEach(o => o.setAttribute("aria-pressed", o === b)); col.forEach(([d], i) => d.classList.toggle("fraca", !f(i))); }; per.append(b); });
+  cx.append(el("p", "tit", pt ? "Pergunta sobre o treino" : "Ask about the training"), leg, g, per, diz); per.firstChild.click();
+  document.getElementById("treino").replaceWith(cx); alturas(calmo);
+  if (!calmo) { const io = new IntersectionObserver(e => { if (e[0].isIntersecting) { io.disconnect(); alturas(true); } }, { threshold: .3 }); io.observe(cx); }
+}
+
 // Quota: uma epoca de exemplo, jornada a jornada. O valor em divida segue a posicao em cada jornada.
 {
   const eq = ["Unidos do Bairro", "Atlético da Esquina", "Real Sardinha", "Os Suplentes", "Sporting da Rua 5", "FC Domingo", "Estrela do Café", "Onze Cansados"];

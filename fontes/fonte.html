@@ -52,19 +52,45 @@ main>.menu{display:none}
 @media(max-width:1000px){aside .menu{display:none}main>.menu{display:flex;gap:18px;position:sticky;top:0;z-index:2;background:var(--cor);color:#fff;margin:-36px -20px 32px;padding:0 20px;overflow-x:auto;font-size:18px}main>.menu a{line-height:48px;white-space:nowrap;opacity:.8}main>.menu a.on{opacity:1;text-decoration:underline;text-decoration-thickness:3px}main{border:0}article{scroll-margin-top:72px}.at .fone{width:62%}.tres img{width:100%}}
 @media(max-width:520px){.cab{grid-template-columns:30px 1fr 74px 48px}.liga{padding:14px 12px}.tab li{grid-template-columns:30px 1fr 74px 48px;font-size:17px}.cmd{flex-wrap:wrap;gap:4px 12px}.cmd input{flex-basis:100%;order:3}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}@view-transition{navigation:none}}
+
+.txt{display:contents}
+.com+p{margin-top:8px}
+@media(min-width:1001px){
+main{max-width:none;padding-inline:clamp(40px,5vw,112px)}
+.txt{display:grid;grid-template-columns:minmax(0,1fr) 250px;column-gap:48px}
+.txt h2{grid-column:1/-1}.txt p:nth-of-type(1){grid-row:2/4}.txt p+.com{align-self:start}.txt .com+p{align-self:start}
+}
+@media(min-width:1500px){
+body{grid-template-columns:clamp(400px,20vw,500px) minmax(0,1fr)}
+main{padding-block:80px 96px}
+.topo{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);column-gap:72px;align-items:end}.topo .intro{font-size:36px;line-height:1.22;max-width:none}.topo .intro+p{margin:0}
+article,.resto{display:grid;grid-template-columns:minmax(300px,380px) minmax(0,1fr);column-gap:72px;align-items:start}
+article{margin-top:120px}.resto{margin-top:120px}
+.txt{display:block;position:sticky;top:48px}
+article .ecras{margin-top:6px}.resto dl{margin-top:8px}
+}
+.treino{width:100%;padding:20px}
+.barras{display:grid;grid-template-columns:repeat(8,1fr);gap:clamp(6px,1.4vw,20px);height:230px;margin-top:18px}
+.barras div{display:flex;flex-direction:column;justify-content:flex-end;gap:2px;text-align:center;font-size:15px;color:#5b5e80;transition:opacity .35s}.barras .fraca{opacity:.28}
+.barras i{display:block;border-radius:4px;transition:height .7s cubic-bezier(.2,.8,.2,1)}.barras .cor{background:#2a78d6}.barras .bic{background:#eb6834}
+.perg{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.perg button{border:1px solid #1c1f4a;background:none;border-radius:8px;min-height:44px;padding:6px 14px;text-align:left;font-size:18px;line-height:1.2}.perg button[aria-pressed=true]{background:#1c1f4a;color:#fff}
+.treino .diz{min-height:2.7em;font-size:19px}
+.legenda{font-size:16px;color:#4a4d70}.legenda span{display:inline-block;margin-right:16px}.legenda span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;background:#2a78d6}.legenda span+span::before{background:#eb6834}
+@media(max-width:1000px){.perg button{flex:1 1 100%}}
 </style></head><body>
 <aside><img src="@foto@" alt="João Azul numa rua do Algarve"><div class="id"><div><h1>João<br>Azul</h1><p>Programador Java<br>Algarve, Portugal</p></div>
 <nav class="menu" aria-label="Projetos"><a href="#turnos">Turnos</a><a href="#atlena">Atlena</a><a href="#quota">Quota</a><a href="#hybrid">Hybrid Brothers</a></nav>
 <ul class="lig"><li><a href="mailto:cybersec.joao@proton.me">cybersec.joao@proton.me</a></li><li><a href="@outra@" lang="en" hreflang="en">English</a></li><li><a href="Joao-Azul-CV.pdf">Currículo (PDF)</a></li><li><a href="https://github.com/joaaoazul">GitHub</a></li><li><a href="https://www.linkedin.com/in/jo%C3%A3o-azul-4824022a3">LinkedIn</a></li></ul></div></aside>
 <main><nav class="menu" aria-label="Projetos"><a href="#turnos">Turnos</a><a href="#atlena">Atlena</a><a href="#quota">Quota</a><a href="#hybrid">Hybrid Brothers</a></nav>
-<p class="intro">Programo para resolver problemas. Fiz quatro aplicações que estão no ar, e sou eu que trato delas, do código ao servidor.</p>
-<p>Estudo Tecnologias Informáticas na Universidade do Algarve e trabalho por turnos. Se precisares de um programador Java, escreve-me.</p>
-<article id="turnos"><h2>Turnos</h2><p>Escalas, trocas e férias para quem trabalha por turnos. Mostra a que horas entras e com quem. As trocas pedem-se na app e o documento sai preenchido. Nas férias, verifica as vagas e as regras antes de marcares.</p><p class="com">Java, Spring Boot, PostgreSQL, Next.js</p><p><a href="https://meusturnos.pt">meusturnos.pt</a></p>
+<div class="topo"><p class="intro">Programo para resolver problemas. Fiz quatro aplicações que estão no ar, e sou eu que trato delas, do código ao servidor.</p>
+<p>Estudo Tecnologias Informáticas na Universidade do Algarve e trabalho por turnos. Se precisares de um programador Java, escreve-me.</p></div>
+<article id="turnos"><div class="txt"><h2>Turnos</h2><p>Escalas, trocas e férias para quem trabalha por turnos. Mostra a que horas entras e com quem. As trocas pedem-se na app e o documento sai preenchido. Nas férias, verifica as vagas e as regras antes de marcares.</p><p class="com">Java, Spring Boot, PostgreSQL, Next.js</p><p><a href="https://meusturnos.pt">meusturnos.pt</a></p></div>
 <div class="ecras tres"><img src="@t-hoje@" alt="Turnos: ecrã de hoje, com a hora de entrada"><img src="@t-cal@" alt="Turnos: calendário do mês"><img id="ferias" src="@t-ferias@" alt="Turnos: marcação de férias"></div></article>
-<article id="atlena"><h2>Atlena</h2><p>Para personal trainers. O treinador trabalha no computador: planos de treino, alimentação, mensagens e mensalidades. O cliente recebe tudo numa app no telemóvel.</p><p class="com">Java, Spring Boot, PostgreSQL, React, React Native</p><p><a href="https://atlena.app">atlena.app</a></p>
+<article id="atlena"><div class="txt"><h2>Atlena</h2><p>Para personal trainers. O treinador trabalha no computador: planos de treino, alimentação, mensagens e mensalidades. O cliente recebe tudo numa app no telemóvel.</p><p class="com">Java, Spring Boot, PostgreSQL, React, React Native</p><p><a href="https://atlena.app">atlena.app</a></p></div>
 <div class="ecras at"><img src="@a-painel@" alt="Atlena: painel do treinador"><div class="fone"><img src="@a-hoje@" alt="Atlena: app do cliente"></div></div></article>
-<article id="quota"><h2>Quota</h2><p>Gere uma liga entre amigos: jornadas, classificação e quem ainda deve dinheiro.</p><p class="com">Java, Spring Boot, PostgreSQL, JavaScript</p><p><a href="https://minhaquota.com">minhaquota.com</a></p>
+<article id="quota"><div class="txt"><h2>Quota</h2><p>Gere uma liga entre amigos: jornadas, classificação e quem ainda deve dinheiro.</p><p class="com">Java, Spring Boot, PostgreSQL, JavaScript</p><p><a href="https://minhaquota.com">minhaquota.com</a></p></div>
 <div class="ecras"><img id="liga" src="@quota@" alt="Quota: classificação de uma liga de exemplo"></div></article>
-<article id="hybrid"><h2>Hybrid Brothers</h2><p>Junta as corridas e as voltas de bicicleta que o relógio regista. Se deres autorização, um assistente de IA pode lê-las e responder a perguntas sobre o teu treino.</p><p class="com">Python, FastAPI, PostgreSQL, React</p><p><a href="https://hybrid.joaoazul.dev">hybrid.joaoazul.dev</a></p></article>
+<article id="hybrid"><div class="txt"><h2>Hybrid Brothers</h2><p>Junta as corridas e as voltas de bicicleta que o relógio regista. Se deres autorização, um assistente de IA pode lê-las e responder a perguntas sobre o teu treino.</p><p class="com">Python, FastAPI, PostgreSQL, React</p><p><a href="https://hybrid.joaoazul.dev">hybrid.joaoazul.dev</a></p></div>
+<div class="ecras"><div id="treino"></div></div></article>
 <section class="resto"><h2>Percurso</h2><dl><dt>2025 a 2027</dt><dd>CTeSP em Tecnologias Informáticas, Universidade do Algarve</dd><dt>Desde 2023</dt><dd>Guarda Nacional Republicana</dd><dt>Formação extra</dt><dd>Redes e cibersegurança, Cisco Networking Academy e Centro Nacional de Cibersegurança</dd></dl></section>
 </main><script src="/site.js" defer></script></body></html>

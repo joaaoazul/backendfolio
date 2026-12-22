@@ -53,19 +53,45 @@ main>.menu{display:none}
 @media(max-width:1000px){aside .menu{display:none}main>.menu{display:flex;gap:18px;position:sticky;top:0;z-index:2;background:var(--cor);color:#fff;margin:-36px -20px 32px;padding:0 20px;overflow-x:auto;font-size:18px}main>.menu a{line-height:48px;white-space:nowrap;opacity:.8}main>.menu a.on{opacity:1;text-decoration:underline;text-decoration-thickness:3px}main{border:0}article{scroll-margin-top:72px}.at .fone{width:62%}.tres img{width:100%}}
 @media(max-width:520px){.cab{grid-template-columns:30px 1fr 74px 48px}.liga{padding:14px 12px}.tab li{grid-template-columns:30px 1fr 74px 48px;font-size:17px}.cmd{flex-wrap:wrap;gap:4px 12px}.cmd input{flex-basis:100%;order:3}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}@view-transition{navigation:none}}
+
+.txt{display:contents}
+.com+p{margin-top:8px}
+@media(min-width:1001px){
+main{max-width:none;padding-inline:clamp(40px,5vw,112px)}
+.txt{display:grid;grid-template-columns:minmax(0,1fr) 250px;column-gap:48px}
+.txt h2{grid-column:1/-1}.txt p:nth-of-type(1){grid-row:2/4}.txt p+.com{align-self:start}.txt .com+p{align-self:start}
+}
+@media(min-width:1500px){
+body{grid-template-columns:clamp(400px,20vw,500px) minmax(0,1fr)}
+main{padding-block:80px 96px}
+.topo{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);column-gap:72px;align-items:end}.topo .intro{font-size:36px;line-height:1.22;max-width:none}.topo .intro+p{margin:0}
+article,.resto{display:grid;grid-template-columns:minmax(300px,380px) minmax(0,1fr);column-gap:72px;align-items:start}
+article{margin-top:120px}.resto{margin-top:120px}
+.txt{display:block;position:sticky;top:48px}
+article .ecras{margin-top:6px}.resto dl{margin-top:8px}
+}
+.treino{width:100%;padding:20px}
+.barras{display:grid;grid-template-columns:repeat(8,1fr);gap:clamp(6px,1.4vw,20px);height:230px;margin-top:18px}
+.barras div{display:flex;flex-direction:column;justify-content:flex-end;gap:2px;text-align:center;font-size:15px;color:#5b5e80;transition:opacity .35s}.barras .fraca{opacity:.28}
+.barras i{display:block;border-radius:4px;transition:height .7s cubic-bezier(.2,.8,.2,1)}.barras .cor{background:#2a78d6}.barras .bic{background:#eb6834}
+.perg{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.perg button{border:1px solid #1c1f4a;background:none;border-radius:8px;min-height:44px;padding:6px 14px;text-align:left;font-size:18px;line-height:1.2}.perg button[aria-pressed=true]{background:#1c1f4a;color:#fff}
+.treino .diz{min-height:2.7em;font-size:19px}
+.legenda{font-size:16px;color:#4a4d70}.legenda span{display:inline-block;margin-right:16px}.legenda span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;background:#2a78d6}.legenda span+span::before{background:#eb6834}
+@media(max-width:1000px){.perg button{flex:1 1 100%}}
 </style></head><body>
 <aside><img src="/img/joao.webp" width="400" height="400" alt="João Azul on a street in the Algarve"><div class="id"><div><h1>João<br>Azul</h1><p>Java developer<br>Algarve, Portugal</p></div>
 <nav class="menu" aria-label="Projects"><a href="#turnos">Turnos</a><a href="#atlena">Atlena</a><a href="#quota">Quota</a><a href="#hybrid">Hybrid Brothers</a></nav>
 <ul class="lig"><li><a href="mailto:cybersec.joao@proton.me">cybersec.joao@proton.me</a></li><li><a href="/" lang="pt" hreflang="pt">Português</a></li><li><a href="/Joao-Azul-CV.pdf">CV (PDF)</a></li><li><a href="https://github.com/joaaoazul">GitHub</a></li><li><a href="https://www.linkedin.com/in/jo%C3%A3o-azul-4824022a3">LinkedIn</a></li></ul></div></aside>
 <main><nav class="menu" aria-label="Projects"><a href="#turnos">Turnos</a><a href="#atlena">Atlena</a><a href="#quota">Quota</a><a href="#hybrid">Hybrid Brothers</a></nav>
-<p class="intro">I write software to solve problems. I built four applications that are live today, and I look after them myself, from the code to the server.</p>
-<p>I study Information Technologies at the University of the Algarve and work rotating shifts. If you need a Java developer, write to me.</p>
-<article id="turnos"><h2>Turnos</h2><p>Rosters, swaps and leave for people who work shifts. It shows when you start and who you are working with. You ask for a swap in the app and the paperwork comes out filled in. For leave, it checks free places and rules before you book.</p><p class="com">Java, Spring Boot, PostgreSQL, Next.js</p><p><a href="https://meusturnos.pt">meusturnos.pt</a></p>
+<div class="topo"><p class="intro">I write software to solve problems. I built four applications that are live today, and I look after them myself, from the code to the server.</p>
+<p>I study Information Technologies at the University of the Algarve and work rotating shifts. If you need a Java developer, write to me.</p></div>
+<article id="turnos"><div class="txt"><h2>Turnos</h2><p>Rosters, swaps and leave for people who work shifts. It shows when you start and who you are working with. You ask for a swap in the app and the paperwork comes out filled in. For leave, it checks free places and rules before you book.</p><p class="com">Java, Spring Boot, PostgreSQL, Next.js</p><p><a href="https://meusturnos.pt">meusturnos.pt</a></p></div>
 <div class="ecras tres"><img src="/img/t-hoje.webp" width="640" height="1090" loading="lazy" alt="Turnos: today screen with the start time"><img src="/img/t-cal.webp" width="640" height="1090" loading="lazy" alt="Turnos: month calendar"><img id="ferias" src="/img/t-ferias.webp" width="640" height="1385" loading="lazy" alt="Turnos: booking leave"></div></article>
-<article id="atlena"><h2>Atlena</h2><p>For personal trainers. The trainer works on a computer: training plans, nutrition, messages and monthly fees. The client gets everything in a phone app.</p><p class="com">Java, Spring Boot, PostgreSQL, React, React Native</p><p><a href="https://atlena.app">atlena.app</a></p>
+<article id="atlena"><div class="txt"><h2>Atlena</h2><p>For personal trainers. The trainer works on a computer: training plans, nutrition, messages and monthly fees. The client gets everything in a phone app.</p><p class="com">Java, Spring Boot, PostgreSQL, React, React Native</p><p><a href="https://atlena.app">atlena.app</a></p></div>
 <div class="ecras at"><img src="/img/a-painel.webp" width="1400" height="766" loading="lazy" alt="Atlena: the trainer's dashboard"><div class="fone"><img src="/img/a-hoje.webp" width="640" height="1313" loading="lazy" alt="Atlena: the client's app"></div></div></article>
-<article id="quota"><h2>Quota</h2><p>Runs a league between friends: matchdays, standings and who still owes money.</p><p class="com">Java, Spring Boot, PostgreSQL, JavaScript</p><p><a href="https://minhaquota.com">minhaquota.com</a></p>
+<article id="quota"><div class="txt"><h2>Quota</h2><p>Runs a league between friends: matchdays, standings and who still owes money.</p><p class="com">Java, Spring Boot, PostgreSQL, JavaScript</p><p><a href="https://minhaquota.com">minhaquota.com</a></p></div>
 <div class="ecras"><img id="liga" src="/img/quota.webp" width="1312" height="976" loading="lazy" alt="Quota: standings of a sample league"></div></article>
-<article id="hybrid"><h2>Hybrid Brothers</h2><p>Collects the runs and bike rides your watch records. If you allow it, an AI assistant can read them and answer questions about your training.</p><p class="com">Python, FastAPI, PostgreSQL, React</p><p><a href="https://hybrid.joaoazul.dev">hybrid.joaoazul.dev</a></p></article>
+<article id="hybrid"><div class="txt"><h2>Hybrid Brothers</h2><p>Collects the runs and bike rides your watch records. If you allow it, an AI assistant can read them and answer questions about your training.</p><p class="com">Python, FastAPI, PostgreSQL, React</p><p><a href="https://hybrid.joaoazul.dev">hybrid.joaoazul.dev</a></p></div>
+<div class="ecras"><div id="treino"></div></div></article>
 <section class="resto"><h2>Background</h2><dl><dt>2025 to 2027</dt><dd>Higher Technical Degree in Information Technologies, University of the Algarve</dd><dt>Since 2023</dt><dd>Guarda Nacional Republicana, Portugal's national gendarmerie</dd><dt>Other training</dt><dd>Networking and cybersecurity, Cisco Networking Academy and Portugal's National Cybersecurity Centre</dd></dl></section>
 </main><script src="/site.js" defer></script></body></html>
