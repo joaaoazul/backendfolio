@@ -1,15 +1,5 @@
-.env
-
-# Python cache and bytecode
+node_modules/
+capturas/
 __pycache__/
-*.py[cod]
-
-# Virtual environments
-.venv/
-venv/
-
-# Local runtime data
-instance/*.db
-
-# IDE folders
-.idea/
+.vercel/
+.env*
