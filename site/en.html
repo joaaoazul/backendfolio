@@ -1,0 +1,71 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>João Azul, Java developer</title>
+<meta name="description" content="João Azul, Java developer in the Algarve, Portugal. Turnos, Atlena, Quota and Hybrid Brothers.">
+<link rel="icon" href="/favicon.svg"><link rel="canonical" href="https://joaoazul.dev/en"><link rel="alternate" hreflang="pt" href="https://joaoazul.dev/"><link rel="alternate" hreflang="en" href="https://joaoazul.dev/en"><meta property="og:title" content="João Azul, Java developer"><meta property="og:description" content="João Azul, Java developer in the Algarve, Portugal. Turnos, Atlena, Quota and Hybrid Brothers."><meta property="og:image" content="https://joaoazul.dev/img/joao.jpg"><meta property="og:url" content="https://joaoazul.dev/en">
+<style>
+@font-face{font-family:LS;src:url(/league-spartan.woff2) format("woff2");font-weight:100 900}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:#ececec;color:#1c1f4a;font:400 20px/1.42 LS,sans-serif;display:grid;grid-template-columns:400px minmax(0,1fr)}
+a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:1px}a:hover{text-decoration-thickness:3px}:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+img{display:block;max-width:100%;height:auto}h1,h2,h3,p,ul,dl,dd{margin:0;padding:0}
+aside{background:#3940e4;color:#fff;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;overflow:auto}
+aside img{width:100%;height:min(400px,38vh);object-fit:cover;object-position:50% 30%}
+.id{padding:32px 36px;flex:1;display:flex;flex-direction:column;gap:20px;justify-content:space-between}
+h1{font-size:62px;line-height:.86;font-weight:700;letter-spacing:-.045em}
+.id p{margin-top:16px}.id ul{list-style:none;line-height:1.55}
+main{padding:64px clamp(32px,6vw,96px) 72px;max-width:1080px}
+.intro{font-size:27px;line-height:1.32;max-width:31em}.intro+p{margin-top:18px;max-width:36em}
+h2{color:#3940e4;font-size:52px;line-height:1;font-weight:700;letter-spacing:-.04em}
+article{margin-top:88px}article p{max-width:36em;margin-top:14px}.com{font-weight:600}
+.ecras{display:flex;gap:20px;margin-top:28px;align-items:flex-start}.ecras img{border:1px solid #c9cad6;border-radius:14px;min-width:0}
+.tres img{width:calc((100% - 40px)/3);aspect-ratio:640/1090;object-fit:cover;object-position:top}
+.at>img{width:calc(76% - 20px)}
+.resto{margin-top:96px;border-top:3px solid #3940e4;padding-top:32px}
+dl{display:grid;grid-template-columns:190px 1fr;gap:14px 24px;margin-top:24px}dt{font-weight:600}
+@media(max-height:760px) and (min-width:1001px){.id{padding:24px 36px;gap:14px}h1{font-size:54px}.id p{margin-top:12px}}
+@media(max-width:1000px){body{display:block;font-size:19px}aside{position:static;height:auto;display:grid;grid-template-columns:42% 1fr;overflow:visible}aside img{height:100%;min-height:200px;object-position:50% 20%}.id{padding:20px;display:contents}.id>div{padding:22px 20px;align-self:end}h1{font-size:clamp(46px,14vw,80px)}.id ul{grid-column:1/-1;padding:18px 20px;display:flex;flex-wrap:wrap;gap:6px 20px;border-top:1px solid #7479f0}
+main{padding:36px 20px 56px}.intro{font-size:23px}h2{font-size:42px}article{margin-top:64px}.ecras{gap:10px}.tres img{width:calc((100% - 20px)/3);border-radius:8px}.at{flex-direction:column}.at>img{width:100%}dl{grid-template-columns:1fr;gap:2px}dd{margin-bottom:14px}}
+
+@property --cor{syntax:"<color>";inherits:true;initial-value:#3940e4}
+@view-transition{navigation:auto}
+body{--cor:#3940e4;transition:--cor .6s cubic-bezier(.2,.8,.2,1)}
+body[data-p=turnos]{--cor:#5a45c9}body[data-p=atlena]{--cor:#22583f}body[data-p=quota]{--cor:#b93c0c}body[data-p=hybrid]{--cor:#1c1f4a}
+#turnos{--c:#5a45c9}#atlena{--c:#22583f}#quota{--c:#b93c0c}#hybrid{--c:#1c1f4a}article h2{color:var(--c)}article{scroll-margin-top:48px}
+aside{background:var(--cor)}
+.menu a{text-decoration:none;font-weight:600;display:block;width:max-content;line-height:1.4;transform-origin:left;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.menu a:hover{text-decoration:underline}aside .menu a.on{transform:translateX(14px) scale(1.18)}
+main>.menu{display:none}
+.id .lig{display:flex;flex-wrap:wrap;gap:0 18px}
+.jogo{background:#fff;border:1px solid #c9cad6;border-radius:14px;padding:16px;min-width:0}
+.jogo button,.jogo input{font:inherit;color:inherit}.jogo button{cursor:pointer}
+.tres{display:grid;grid-template-columns:1fr 1fr 1.25fr}.tres img{width:100%}
+.mes{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-top:10px}.mes span{text-align:center;font-size:13px;color:#5b5e80}
+.mes button{border:0;border-radius:8px;background:#dff3e2;padding:5px 0 3px;line-height:1;font-size:16px;font-weight:600;min-height:44px;transition:background .2s,color .2s,transform .15s}
+.mes button small{display:block;font-size:12px;font-weight:400;margin-top:4px}.mes button.cheio{background:#e3e3ea;color:#5b5e80}.mes button.sel{background:#5a45c9;color:#fff}.mes button.mau{background:#b3261e;color:#fff}.mes button:active{transform:scale(.92)}
+.jogo .diz{font-size:17px;line-height:1.3;margin-top:12px;min-height:3.9em}.jogo .tit{margin:0;font-weight:600}
+.liga{width:100%;padding:18px 20px;background:#16181c;color:#f1f1f3;border:0}
+.cmd{display:flex;align-items:center;gap:16px;margin-bottom:14px}.cmd input{flex:1;min-width:0;accent-color:#ff5a1f;height:44px}.cmd button{background:#ff5a1f;color:#16181c;font-weight:600;border:0;border-radius:8px;padding:10px 18px;min-height:44px}.cmd output{white-space:nowrap;font-weight:600;min-width:6.2em}
+.tab{position:relative;height:456px;list-style:none}.tab li{position:absolute;left:0;right:0;top:0;height:50px;display:grid;grid-template-columns:44px 1fr 92px 64px;align-items:center;border-top:1px solid #2c2f36;transition:transform .55s cubic-bezier(.2,.8,.2,1);font-variant-numeric:tabular-nums}
+.cab{display:grid;grid-template-columns:44px 1fr 92px 64px;font-size:16px;color:#b6b8c2;padding-bottom:6px}.cab span{text-align:right}.cab span:first-child{grid-column:3}
+.tab b,.tab i,.tab em{font-style:normal}.tab i,.tab em{text-align:right}.tab em{font-weight:700}.tab i{color:#b6b8c2}.tab li.um b,.tab li.um em{color:#f0b92d}
+.tab .corte{grid-template-columns:1fr;text-align:center;position:absolute;top:250px;left:0;right:0;height:50px;display:grid;place-items:center;color:#ff8a80;font-weight:600;border-top:1px solid #2c2f36}
+.fone{width:24%}.at .fone img{width:100%;border:0}.fone img[hidden]{display:none}.fone div{display:flex;gap:8px;margin-top:12px;justify-content:center}.fone button{font:inherit;font-size:17px;border:1px solid #22583f;background:none;color:#22583f;border-radius:8px;min-height:44px;padding:0 12px;cursor:pointer}.fone button[aria-pressed=true]{background:#22583f;color:#fff}
+@media(max-width:1300px){.tres{grid-template-columns:1fr 1fr}.tres .jogo{grid-column:1/-1}}
+@media(max-width:1000px){aside .menu{display:none}main>.menu{display:flex;gap:18px;position:sticky;top:0;z-index:2;background:var(--cor);color:#fff;margin:-36px -20px 32px;padding:0 20px;overflow-x:auto;font-size:18px}main>.menu a{line-height:48px;white-space:nowrap;opacity:.8}main>.menu a.on{opacity:1;text-decoration:underline;text-decoration-thickness:3px}main{border:0}article{scroll-margin-top:72px}.at .fone{width:62%}.tres img{width:100%}}
+@media(max-width:520px){.cab{grid-template-columns:30px 1fr 74px 48px}.liga{padding:14px 12px}.tab li{grid-template-columns:30px 1fr 74px 48px;font-size:17px}.cmd{flex-wrap:wrap;gap:4px 12px}.cmd input{flex-basis:100%;order:3}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}@view-transition{navigation:none}}
+</style></head><body>
+<aside><img src="/img/joao.webp" width="400" height="400" alt="João Azul on a street in the Algarve"><div class="id"><div><h1>João<br>Azul</h1><p>Java developer<br>Algarve, Portugal</p></div>
+<nav class="menu" aria-label="Projects"><a href="#turnos">Turnos</a><a href="#atlena">Atlena</a><a href="#quota">Quota</a><a href="#hybrid">Hybrid Brothers</a></nav>
+<ul class="lig"><li><a href="mailto:cybersec.joao@proton.me">cybersec.joao@proton.me</a></li><li><a href="/" lang="pt" hreflang="pt">Português</a></li><li><a href="/Joao-Azul-CV.pdf">CV (PDF)</a></li><li><a href="https://github.com/joaaoazul">GitHub</a></li><li><a href="https://www.linkedin.com/in/jo%C3%A3o-azul-4824022a3">LinkedIn</a></li></ul></div></aside>
+<main><nav class="menu" aria-label="Projects"><a href="#turnos">Turnos</a><a href="#atlena">Atlena</a><a href="#quota">Quota</a><a href="#hybrid">Hybrid Brothers</a></nav>
+<p class="intro">I write software to solve problems. I built four applications that are live today, and I look after them myself, from the code to the server.</p>
+<p>I study Information Technologies at the University of the Algarve and work rotating shifts. If you need a Java developer, write to me.</p>
+<article id="turnos"><h2>Turnos</h2><p>Rosters, swaps and leave for people who work shifts. It shows when you start and who you are working with. You ask for a swap in the app and the paperwork comes out filled in. For leave, it checks free places and rules before you book.</p><p class="com">Java, Spring Boot, PostgreSQL, Next.js</p><p><a href="https://meusturnos.pt">meusturnos.pt</a></p>
+<div class="ecras tres"><img src="/img/t-hoje.webp" width="640" height="1090" loading="lazy" alt="Turnos: today screen with the start time"><img src="/img/t-cal.webp" width="640" height="1090" loading="lazy" alt="Turnos: month calendar"><img id="ferias" src="/img/t-ferias.webp" width="640" height="1385" loading="lazy" alt="Turnos: booking leave"></div></article>
+<article id="atlena"><h2>Atlena</h2><p>For personal trainers. The trainer works on a computer: training plans, nutrition, messages and monthly fees. The client gets everything in a phone app.</p><p class="com">Java, Spring Boot, PostgreSQL, React, React Native</p><p><a href="https://atlena.app">atlena.app</a></p>
+<div class="ecras at"><img src="/img/a-painel.webp" width="1400" height="766" loading="lazy" alt="Atlena: the trainer's dashboard"><div class="fone"><img src="/img/a-hoje.webp" width="640" height="1313" loading="lazy" alt="Atlena: the client's app"></div></div></article>
+<article id="quota"><h2>Quota</h2><p>Runs a league between friends: matchdays, standings and who still owes money.</p><p class="com">Java, Spring Boot, PostgreSQL, JavaScript</p><p><a href="https://minhaquota.com">minhaquota.com</a></p>
+<div class="ecras"><img id="liga" src="/img/quota.webp" width="1312" height="976" loading="lazy" alt="Quota: standings of a sample league"></div></article>
+<article id="hybrid"><h2>Hybrid Brothers</h2><p>Collects the runs and bike rides your watch records. If you allow it, an AI assistant can read them and answer questions about your training.</p><p class="com">Python, FastAPI, PostgreSQL, React</p><p><a href="https://hybrid.joaoazul.dev">hybrid.joaoazul.dev</a></p></article>
+<section class="resto"><h2>Background</h2><dl><dt>2025 to 2027</dt><dd>Higher Technical Degree in Information Technologies, University of the Algarve</dd><dt>Since 2023</dt><dd>Guarda Nacional Republicana, Portugal's national gendarmerie</dd><dt>Other training</dt><dd>Networking and cybersecurity, Cisco Networking Academy and Portugal's National Cybersecurity Centre</dd></dl></section>
+</main><script src="/site.js" defer></script></body></html>
