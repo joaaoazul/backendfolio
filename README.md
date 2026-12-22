@@ -14,7 +14,7 @@ python testes/servir.py 8099 200 &
 node testes/aspeto.mjs & node testes/interacoes.mjs
 ```
 
-Usam o Edge instalado. `aspeto.mjs` abre as duas línguas em quatro tamanhos e falha se faltar uma imagem.
-`interacoes.mjs` percorre os projetos, marca férias e joga a liga de exemplo.
+Usam o Edge instalado. `aspeto.mjs` abre as duas línguas em seis tamanhos e falha se faltar uma imagem.
+`interacoes.mjs` percorre os projetos, marca férias, joga a liga e faz as perguntas do treino.
 
 A versão anterior, em Flask, está na etiqueta `flask-final`.
